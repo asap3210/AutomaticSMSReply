@@ -30,8 +30,8 @@ Detalles importantes:
 
 ## Instalación
 
-1. Descarga el APK: en GitHub, pestaña **Actions** → última ejecución de "Compilar APK" →
-   apartado **Artifacts** → `RespuestaSMS-apk` (es un .zip con el `app-release.apk`).
+1. Descarga el APK más reciente desde el móvil con este enlace fijo:
+   https://github.com/asap3210/AutomaticSMSReply/releases/latest/download/RespuestaSMS.apk
 2. Pásalo al móvil y ábrelo. Android pedirá permitir "instalar apps de origen desconocido".
 3. Abre la app y, en la sección **1. Permisos**:
    - **Conceder permisos de llamadas, SMS y notificaciones**. En Android 13 o superior, al estar

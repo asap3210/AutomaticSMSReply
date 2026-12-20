@@ -11,8 +11,10 @@ android {
         applicationId = "com.asap3210.autosms"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // Cada compilación de GitHub sube el número de versión para poder actualizar encima.
+        val build = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 1
+        versionCode = build
+        versionName = "1.$build"
     }
 
     // Clave fija guardada en el repositorio: así cada APK que sale de GitHub lleva la misma firma
