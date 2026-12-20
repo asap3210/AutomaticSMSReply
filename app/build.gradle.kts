@@ -15,11 +15,24 @@ android {
         versionName = "1.0"
     }
 
+    // Clave fija guardada en el repositorio: así cada APK que sale de GitHub lleva la misma firma
+    // y una versión nueva se instala encima de la anterior sin tener que desinstalar.
+    // Es una app de uso personal fuera de Play Store; no uses esta clave para nada más.
+    signingConfigs {
+        create("release") {
+            storeFile = file("firma.keystore")
+            storePassword = "respuestasms"
+            keyAlias = "respuestasms"
+            keyPassword = "respuestasms"
+            enableV1Signing = true
+            enableV2Signing = true
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Firmado con la clave de depuración para poder instalarlo directamente.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

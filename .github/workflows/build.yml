@@ -17,6 +17,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Compilar
         run: ./gradlew --no-daemon assembleRelease
+      - name: Comprobar firma del APK
+        run: |
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$APKSIGNER" verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
